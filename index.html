@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JSON & jQuery Lab</title>
+
+<!-- Correct jQuery CDN -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+</head>
+
+<body>
+
+<h1>Book Collection</h1>
+
+<p>
+Please right-click, select "Inspect", and go to the "Console" tab to view the results.
+</p>
+
+<script>
+$(document).ready(function() {
+
+    // Fetch data from books.json
+    $.getJSON('books.json', function(data) {
+
+        // 1. Title of the first book
+        console.log("The title of the first book: " + data[0].title);
+
+        // 2. Author of the second book
+        console.log("The author of the second book: " + data[1].author);
+
+        // 3. Genres of all books
+        console.log("The genres of all books:");
+
+        $.each(data, function(index, book) {
+            console.log("- " + book.title + ": " + book.genres.join(", "));
+        });
+
+    }).fail(function() {
+        console.error("Error loading JSON file. Make sure you are running this via a local server (like Live Server in VS Code).");
+    });
+
+});
+</script>
+
+</body>
+</html>
